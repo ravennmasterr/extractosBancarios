@@ -11,21 +11,21 @@ Artisan::command('inspire', function () {
 
 Schedule::command("app:update")
     ->environments(["production", "testing"])
-    ->everyMinute()
+    ->cron('* * * * *')
     ->withoutOverlapping()
     ->appendOutputTo(Storage::disk("logs")->path("schedule.log"))
 ;
 
 Schedule::command("bank:download")
     ->environments(["local", "production", "testing"])
-    ->everyTwentyMinutes()
+    ->cron('*/15 * * * *')
     ->withoutOverlapping()
     ->appendOutputTo(Storage::disk("logs")->path("schedule.log"))
 ;
 
 Schedule::command("bank:upload")
     ->environments(["local", "production", "testing"])
-    ->everyTwentyMinutes()
+    ->cron('*/15 * * * *')
     ->withoutOverlapping()
     ->appendOutputTo(Storage::disk("logs")->path("schedule.log"))
 ;
