@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Symfony\Component\Process\Process;
 
@@ -75,6 +76,7 @@ class AppUpdate extends Command
      */
     private function runPull(){
         $process = new Process(["git", "pull"]);
+        $this->info(Carbon::now());
         $this->info("Running 'git pull'");
 
         $process->run(function($type, $buffer){
